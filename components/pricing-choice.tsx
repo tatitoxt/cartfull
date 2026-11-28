@@ -41,12 +41,12 @@ export function PricingChoice({
     : m.billing.yearlyNote.replace("{amount}", moneyExact(Math.round(PRICING.annual.cents / 12), lang));
   const annualPrice = lang === "es" ? moneyExact(PRICING.annual.cents, lang) : PRICING.annual.label;
   const monthlyPrice = lang === "es" ? moneyExact(PRICING.monthly.cents, lang) : PRICING.monthly.label;
-  const intro = mode === "checkout" && trial && introCents != null;
+  const intro = trial && introCents != null;
   const introPrice = intro ? moneyExact(introCents, lang) : null;
-  const monthlyNote = mode === "landing"
-    ? copy.monthlyNote
-    : intro
+  const monthlyNote = intro
     ? m.billing.firstMonthNote.replace("{intro}", introPrice ?? "").replace("{price}", monthlyPrice)
+    : mode === "landing"
+    ? copy.monthlyNote
     : m.billing.monthlyNote;
 
   return (

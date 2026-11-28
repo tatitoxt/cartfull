@@ -5,6 +5,8 @@ import { Photo } from "@/components/photo";
 import { PricingChoice } from "@/components/pricing-choice";
 import { moneyExact, moneyRound } from "@/lib/format";
 import { LANDING, fill, type Locale } from "@/lib/i18n/landing";
+import { firstMonthDiscountId } from "@/lib/billing/polar";
+import { INTRO_MONTHLY_CENTS } from "@/lib/billing/plans";
 import { plannedWeekByHousehold, sampleWeek } from "@/lib/landing/sample";
 import { Calculator } from "./calculator";
 import { JsonLd } from "./json-ld";
@@ -224,7 +226,7 @@ export function Landing({ locale }: { locale: Locale }) {
             </ul>
           </div>
           <div className="lg:pt-2">
-            <PricingChoice mode="landing" copy={t.pricing} landingLang={locale} />
+            <PricingChoice mode="landing" copy={t.pricing} landingLang={locale} introCents={firstMonthDiscountId() ? INTRO_MONTHLY_CENTS : undefined} />
           </div>
         </section>
 
