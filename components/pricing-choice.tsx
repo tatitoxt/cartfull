@@ -44,7 +44,9 @@ export function PricingChoice({
   const intro = trial && introCents != null;
   const introPrice = intro ? moneyExact(introCents, lang) : null;
   const monthlyNote = intro
-    ? m.billing.firstMonthNote.replace("{intro}", introPrice ?? "").replace("{price}", monthlyPrice)
+    ? mode === "landing"
+      ? copy.firstMonthNote.replace("{intro}", introPrice ?? "").replace("{price}", monthlyPrice)
+      : m.billing.firstMonthNote.replace("{intro}", introPrice ?? "").replace("{price}", monthlyPrice)
     : mode === "landing"
     ? copy.monthlyNote
     : m.billing.monthlyNote;
@@ -99,6 +101,8 @@ export function PricingChoice({
           ? fill(copy.terms, {
               price: annual
                 ? `${annualPrice} ${lang === "es" ? "al año" : "a year"}`
+                : intro
+                ? fill(copy.introPricePhrase, { intro: introPrice ?? "", price: monthlyPrice })
                 : `${monthlyPrice} ${lang === "es" ? "al mes" : "a month"}`,
             })
             : trial && intro && !annual
